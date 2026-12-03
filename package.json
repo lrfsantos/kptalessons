@@ -16,6 +16,15 @@
   "dependencies": {
     "playwright-core": "^1.45.0"
   },
-  "keywords": ["cna", "professor", "correção", "automação", "playwright"],
-  "license": "MIT"
+  "keywords": [
+    "cna",
+    "professor",
+    "correção",
+    "automação",
+    "playwright"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
 }
