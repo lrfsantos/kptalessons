@@ -126,7 +126,8 @@ Exemplos completos e funcionais (dados fictícios) em `exemplos/`.
 
 Ela **nunca chega ao portal**: vai para `revisao.md` com o motivo. Entre os casos estão ref
 ausente/incompleta, classificação desconhecida, score inválido ou incoerente, flag armada sem
-`INCORRETO` + score 0 + revisão `SIM`, feedback vazio, marcador de fim ausente/repetido, ref
+`INCORRETO` + score 0 + revisão `SIM` (exceto GIBBERISH coerente, que é aplicada
+automaticamente), feedback vazio, marcador de fim ausente/repetido, ref
 duplicada ou enunciado/resposta alterados pela IA. Nada disso é preenchido nem finalizado.
 
 ### Por que o login é pedido toda vez?

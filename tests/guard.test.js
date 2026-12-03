@@ -152,6 +152,12 @@ test('T5b: Flag armada com Revisão NAO vai para revisão', () => {
   assert.ok(v.reasons.some(x => x.includes('exige Revisão SIM')));
 });
 
+test('GIBBERISH coerente (INCORRETO, 0, Revisão NAO) é aplicado automaticamente', () => {
+  const v = validateEntry({ ...baseValida, classification: 'INCORRETO', score: 0, flag: 'GIBBERISH', revisao: { sim: false, motivo: '' } }, original);
+  assert.equal(v.ok, true);
+  assert.equal(v.review, false);
+});
+
 test('T5c: CORRETO com português na resposta vai para revisão (triagem)', () => {
   const v = validateEntry({ ...baseValida, classification: 'CORRETO', score: 90, flag: 'NENHUM', revisao: { sim: false, motivo: '' }, respostaLida: 'Eu não fui para a escola porque estava doente.' }, original);
   assert.equal(v.review, true);
