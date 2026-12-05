@@ -15,6 +15,11 @@ lotes/**/*.devolvido.md
 *.devolvido.md
 revisao.md
 relatorio-ia.md
+relatorio-final.md
+relatorio-final.pdf
+grader-log.txt
+reapply-log.txt
+*-run.log
 correcao.md
 respostas.md
 debug_*.html

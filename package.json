@@ -8,6 +8,9 @@
     "scrape": "node scraper.js",
     "apply": "node executor.js",
     "corrigir": "node corrigir.js",
+    "reapply": "node reapply.js",
+    "relatorio": "node relatorio-geral.js",
+    "relatorio:pdf": "node relatorio-pdf.js",
     "test": "node --test \"tests/**/*.test.js\""
   },
   "engines": {

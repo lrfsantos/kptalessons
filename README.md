@@ -18,8 +18,8 @@ serviço — é uma decisão e uma ação suas, não do aplicativo.
 **👉 [Baixar o instalador do Corretor CNA (Windows 64 bits)](https://github.com/lrfsantos/kptalessons/releases/latest)**
 
 O link acima abre a página **Releases** do GitHub, onde o arquivo
-`Corretor-CNA-0.1.4-x64-setup.exe` está em *Assets* (seção de downloads). Se preferir, acesse diretamente
-[a página da versão v0.1.4](https://github.com/lrfsantos/kptalessons/releases/tag/v0.1.4).
+`Corretor-CNA-0.1.5-x64-setup.exe` está em *Assets* (seção de downloads). Se preferir, acesse diretamente
+[a página da versão v0.1.5](https://github.com/lrfsantos/kptalessons/releases/tag/v0.1.5).
 
 O aplicativo **não está no código-fonte do repositório** — ele é publicado como instalador na
 Release acima.
@@ -230,3 +230,16 @@ máquina do professor e não entram no repositório.
 NSIS, o login na janela única e a cópia do lote foram exercitados em uso real. A validação
 física final (instalador limpo em máquina nova) continua pendente e será feita por quem
 orquestra esta rodada.
+
+## Correção em escala (51 lotes / 504 atividades)
+
+Ferramentas opcionais para operação assistida, **fora do fluxo padrão do painel**:
+
+- `grader3.js` (ChatGPT) e `grader-gemini.js` (Gemini): enviam os lotes em 3 abas e devolvem
+  só os campos por REF; o documento é remontado localmente com marcadores/nonces intactos.
+- `reapply.js`: corrige classificações incoerentes com a nota nos retornos e reaplica o que
+  faltou, com login manual.
+- `npm run relatorio` gera `relatorio-final.md` com códigos de aluno; `npm run relatorio:pdf`
+  gera o PDF nominal local para o professor.
+- Lições operacionais e prioridades: `docs/ROADMAP.md` e
+  `docs/PROBLEMAS_USO_REAL_2026-12-04.md`.
