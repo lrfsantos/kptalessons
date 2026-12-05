@@ -23,6 +23,7 @@ const { launch } = require('./lib/browser');
 const portal = require('./lib/portal');
 const mdrv = require('./lib/md');
 const { validateEntry, normText } = require('./lib/guard');
+const { coerirNota } = require('./lib/notas');
 const CFG = require('./lib/config');
 
 // Padrão: todos os lotes devolvidos na pasta lotes/
@@ -115,10 +116,11 @@ function applyAcceptedCorrections({ page, files, data, signal = null, onProgress
         results.push({ ...e, status: 'REVISAO', reasons: ['IA não preencheu classificação/feedback'] });
         continue;
       }
-      const v = validateEntry({ ...e, prefilter: original ? original.lesson.prefilter : null, pergunta: original ? orig.question : e.pergunta, respostaLida: e.respostaLida }, orig);
+      const coerido = coerirNota(e);
+      const v = validateEntry({ ...coerido, prefilter: original ? original.lesson.prefilter : null, pergunta: original ? orig.question : coerido.pergunta, respostaLida: coerido.respostaLida }, orig);
       // nota: se respostaLida é null (nonce ausente), validateEntry detecta a diferença
       results.push({
-        ...e,
+        ...coerido,
         status: v.review ? 'REVISAO' : 'PRONTA',
         reasons: v.reasons,
       });
