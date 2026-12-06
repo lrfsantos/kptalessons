@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios da correção — Corretor CNA</title>
+  <link rel="stylesheet" href="/fluent.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/relatorios.css">
+</head>
+<body>
+  <main class="rel">
+    <h1>Relatório da correção</h1>
+    <p class="sub">As notas já foram lançadas no portal. Confira os sinalizadores antes de encerrar.</p>
+    <section id="resumo" class="cartao"></section>
+    <section>
+      <h2>Alunos sinalizados</h2>
+      <table id="flags">
+        <thead><tr><th>Aluno</th><th>Turma</th><th>Atividade</th><th>Flag</th><th>Nota</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="semFlags" class="vazio" hidden>Nenhuma tentativa de burla sinalizada nesta correção.</p>
+    </section>
+    <section>
+      <h2>Revisão manual pendente</h2>
+      <ul id="revisao"></ul>
+      <p id="semRevisao" class="vazio" hidden>Nenhuma atividade ficou para revisão manual.</p>
+    </section>
+    <section id="blocoIa" hidden>
+      <h2>Relatório da IA (consulta)</h2>
+      <pre id="relatorioIa"></pre>
+    </section>
+    <div class="acoes">
+      <button id="imprimir" type="button">Imprimir / salvar PDF</button>
+      <button id="continuar" type="button" class="primario">Continuar</button>
+    </div>
+  </main>
+  <script src="/relatorios.js"></script>
+</body>
+</html>

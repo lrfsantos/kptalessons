@@ -256,9 +256,11 @@ async function rodarFluxo(demoPort) {
     falhas: String(stats.falhasFinalizacao),
   });
   if (pasta) params.set('pasta', pasta);
-  // Falha ao mostrar a conclusão não vira sucesso: sem APPLICATION_COMPLETED.
-  if (!await irPara(page, 'conclusao', demoBase + '/conclusao?' + params.toString(), evento)) {
-    evento('APPLICATION_FAILED', { etapa: 'conclusao' });
+  const conclusaoUrl = demoBase + '/conclusao?' + params.toString();
+  // Relatórios ANTES da tela final: o professor vê sinalizadores e revisões
+  // e clica em "Continuar" para abrir a conclusão.
+  if (!await irPara(page, 'relatorios', demoBase + '/relatorios?proximo=' + encodeURIComponent(conclusaoUrl), evento)) {
+    evento('APPLICATION_FAILED', { etapa: 'relatorios' });
     return;
   }
   log('fluxo-concluido', { finalizadas: stats.finalizadasNestaExecucao, revisao: stats.revisaoManual });

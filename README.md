@@ -18,8 +18,8 @@ serviço — é uma decisão e uma ação suas, não do aplicativo.
 **👉 [Baixar o instalador do Corretor CNA (Windows 64 bits)](https://github.com/lrfsantos/kptalessons/releases/latest)**
 
 O link acima abre a página **Releases** do GitHub, onde o arquivo
-`Corretor-CNA-0.1.6-x64-setup.exe` está em *Assets* (seção de downloads). Se preferir, acesse diretamente
-[a página da versão v0.1.6](https://github.com/lrfsantos/kptalessons/releases/tag/v0.1.6).
+`Corretor-CNA-0.1.7-x64-setup.exe` está em *Assets* (seção de downloads). Se preferir, acesse diretamente
+[a página da versão v0.1.7](https://github.com/lrfsantos/kptalessons/releases/tag/v0.1.7).
 
 O aplicativo **não está no código-fonte do repositório** — ele é publicado como instalador na
 Release acima.
@@ -243,3 +243,7 @@ Ferramentas opcionais para operação assistida, **fora do fluxo padrão do pain
   gera o PDF nominal local para o professor.
 - Lições operacionais e prioridades: `docs/ROADMAP.md` e
   `docs/PROBLEMAS_USO_REAL_2026-12-04.md`.
+
+Após aplicar as notas, o aplicativo mostra uma **tela de relatórios** antes da conclusão:
+resumo oficial, alunos sinalizados (GIBBERISH/IA/INJEÇÃO), revisões pendentes e o relatório
+da IA para consulta, com botão para imprimir/salvar PDF e outro para continuar.

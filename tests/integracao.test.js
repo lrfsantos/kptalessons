@@ -85,6 +85,7 @@ test('integração/navegação: ida à conclusão real funciona; falha real gera
 
 const TELAS = [
   ['inicial', '/'], ['progresso (coleta/aplicação)', '/progresso'], ['conclusão', '/conclusao'],
+  ['relatórios', '/relatorios'],
 ];
 
 test('integração/queda: as telas do servidor real carregam e o overlay global cobre cada uma', async () => {

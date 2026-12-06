@@ -77,15 +77,19 @@ const FIM_ENCERRAMENTO: u8 = 1; // shutdown do aplicativo
 const FIM_REINICIACAO: u8 = 2; // parar o anterior antes de reiniciar
 
 /// Caminhos autorizados do servidor de telas (rotas fixas de src-node/telas.js).
-const TELAS_PATHS: [&str; 8] = [
+const TELAS_PATHS: [&str; 12] = [
     "/",
     "/progresso",
     "/conclusao",
+    "/relatorios",
+    "/api/relatorio",
     "/styles.css",
     "/fluent.css",
     "/app.js",
     "/progresso.js",
     "/conclusao.js",
+    "/relatorios.js",
+    "/relatorios.css",
 ];
 
 // ----------------------------------------------------------------

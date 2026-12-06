@@ -9,9 +9,9 @@ const path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const ARQUIVOS = [
   'ui/painel.html', 'ui/painel.js', 'ui/painel.css',
-  'poc-ui/index.html', 'poc-ui/progresso.html', 'poc-ui/conclusao.html',
-  'poc-ui/app.js', 'poc-ui/progresso.js', 'poc-ui/conclusao.js',
-  'poc-ui/styles.css', 'poc-ui/fluent.css',
+  'poc-ui/index.html', 'poc-ui/progresso.html', 'poc-ui/conclusao.html', 'poc-ui/relatorios.html',
+  'poc-ui/app.js', 'poc-ui/progresso.js', 'poc-ui/conclusao.js', 'poc-ui/relatorios.js',
+  'poc-ui/styles.css', 'poc-ui/fluent.css', 'poc-ui/relatorios.css',
 ];
 
 // Padrões conhecidos de mojibake (UTF-8 decodificado como cp1252/latin-1).
