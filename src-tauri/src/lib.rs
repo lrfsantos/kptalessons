@@ -250,7 +250,7 @@ fn node_executable(base: &Path) -> Result<PathBuf, String> {
     }
 }
 
-fn spawn_sidecar(base: &Path, cdp_port: u16) -> Result<(Child, std::process::ChildStdin), String> {
+fn spawn_sidecar(base: &Path, cdp_port: u16, data_dir: &Path) -> Result<(Child, std::process::ChildStdin), String> {
     let script = base.join("src-node").join("orquestrador.js");
     if !script.exists() {
         return Err(format!("sidecar.js não encontrado em {}", script.display()));
@@ -260,6 +260,7 @@ fn spawn_sidecar(base: &Path, cdp_port: u16) -> Result<(Child, std::process::Chi
     cmd.arg(&script)
         .arg(cdp_port.to_string())
         .current_dir(base)
+        .env("CNA_DATA_DIR", data_dir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped()) // protocolo estruturado; nada espelhado na UI
         .stderr(Stdio::piped()); // diagnóstico; vai para o log local, não para a UI
@@ -520,7 +521,13 @@ fn iniciar_sidecar(
         *g = handshake.clone();
     }
     let cdp_port = wait_cdp_port(&state.profile_dir, Duration::from_secs(30))?;
-    let (mut child, stdin) = spawn_sidecar(base, cdp_port)?;
+    // Dados gerados ficam no diretório de dados do app, fora da pasta de
+    // instalação: desinstalar nunca apaga coleta/retornos em andamento.
+    let dados = app.path().app_data_dir()
+        .map(|p| p.join("dados"))
+        .unwrap_or_else(|_| base.join("dados"));
+    fs::create_dir_all(&dados).map_err(|e| format!("dados: {}", e))?;
+    let (mut child, stdin) = spawn_sidecar(base, cdp_port, &dados)?;
     watch_sidecar_stdout(
         app.clone(),
         &mut child,
