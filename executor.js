@@ -18,6 +18,7 @@
 // O wrapper CLI mantém o fluxo antigo (npm run apply) em paralelo.
 // ============================================================
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { launch } = require('./lib/browser');
 const portal = require('./lib/portal');
@@ -127,6 +128,15 @@ function applyAcceptedCorrections({ page, files, data, signal = null, onProgress
     }
 
     const prontas = results.filter(r => r.status === 'PRONTA');
+    const flagPolicy = (() => {
+      try { return JSON.parse(fs.readFileSync(path.join(os.tmpdir(), 'cna-escolha-flag.json'), 'utf8')).policy || 'auto'; }
+      catch { return 'auto'; }
+    })();
+    if (flagPolicy === 'revisao') {
+      const downgraded = results.filter(r => r.status === 'PRONTA' && r.flag && r.flag !== 'NENHUM');
+      downgraded.forEach(r => { r.status = 'REVISAO'; r.reasons = (r.reasons || []).concat([`[escolha professor] Flag ${r.flag} enviada para revisão`]); });
+      console.log(`⚠️  ${downgraded.length} atividade(s) com flags enviada(s) para revisão pelo professor (política revisao).`);
+    }
     console.log(`✅ ${prontas.length} pronta(s) para preencher; ${results.length - prontas.length} para revisão manual.`);
     onProgress('RETURN_VALIDATED', { prontas: prontas.length, revisao: results.length - prontas.length });
 

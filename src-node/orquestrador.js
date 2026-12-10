@@ -223,6 +223,21 @@ async function rodarFluxo(demoPort) {
   const estado = await panel.waitForComplete(); // aguarda todos os lotes
   evento('RETURN_ACCEPTED', { lotes: estado.receivedBatches, atividades: estado.receivedActivities });
 
+  // 5b. Escolha do professor: flags IA/INJECAO/GIBBERISH → aplicar automaticamente
+  //     ou mandar para revisão manual. Padrão: revisão para IA/INJECAO,
+  //     auto-aplicação para GIBBERISH (o professor pode alterar nesta tela).
+  evento('CHOICE_REQUIRED', {});
+  if (!await irPara(page, 'escolha', demoBase + '/escolha', evento)) {
+    evento('APPLICATION_FAILED', { etapa: 'escolha' });
+    return;
+  }
+  // Espera a escolha ser salva: polling do arquivo até existir ou 5 min.
+  const choiceFile = path.join(os.tmpdir(), 'cna-escolha-flag.json');
+  const choiceDeadline = Date.now() + 5 * 60 * 1000;
+  while (!fs.existsSync(choiceFile) && Date.now() < choiceDeadline) {
+    await sleep(800);
+  }
+
   // 6. Aplicação: preenche e FINALIZA as PRONTAS (regra absoluta do produto);
   //    revisões nunca são tocadas; appliedRefs só com confirmação positiva.
   // Rodada 4, item 3: sem conexão viva com o portal, NENHUMA aplicação inicia.

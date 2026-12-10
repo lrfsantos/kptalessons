@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Correção CNA — escolha de aplicação</title>
+  <link rel="stylesheet" href="/fluent.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/escolha.css">
+</head>
+<body>
+  <main class="esc">
+    <h1>Alunos sinalizados</h1>
+    <p class="sub">Estas atividades têm flags (IA, INJEÇÃO, GIBBERISH) e exigem uma decisão antes de aplicar.</p>
+
+    <section id="resumo" class="cartao"></section>
+
+    <section>
+      <h2>Atividades com flags</h2>
+      <table id="flags">
+        <thead><tr><th>Aluno</th><th>Turma</th><th>Atividade</th><th>Flag</th><th>Nota</th><th>Situação</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="semFlags" class="vazio" hidden>Nenhuma atividade com flags nesta correção.</p>
+    </section>
+
+    <div class="aviso">
+      <strong>Como quer proceder?</strong>
+    </div>
+
+    <div class="opcoes">
+      <button id="btnAuto" type="button" class="opcao-card">
+        <span class="opcao-titulo">Aplicar automaticamente</span>
+        <span class="opcao-desc">Todas as atividades com flags são aplicadas como INCORRETO / 0. GIBBERISH vai para o portal sem revisão humana.</span>
+        <span class="opcao-nota">Recomendado para GIBBERISH. Revisão humana para IA e INJEÇÃO pode ser ativada na outra opção.</span>
+      </button>
+      <button id="btnRevisao" type="button" class="opcao-card">
+        <span class="opcao-titulo">Revisão manual</span>
+        <span class="opcao-desc">Todas as atividades com flags (IA, INJEÇÃO, GIBBERISH) ficam pendentes para revisão no portal. Você decide atividade por atividade.</span>
+        <span class="opcao-nota">Mais seguro para acusações de burla (IA/INJEÇÃO). GIBBERISH também fica pendente.</span>
+      </button>
+    </div>
+
+    <div id="avisoEscolha" class="aviso-erro" hidden>Por favor, escolha uma das duas opções.</div>
+
+    <div class="acoes">
+      <button id="cancelar" type="button">Cancelar</button>
+    </div>
+  </main>
+  <script src="/escolha.js"></script>
+</body>
+</html>

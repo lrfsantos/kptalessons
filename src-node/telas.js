@@ -6,6 +6,7 @@
 // ============================================================
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const BASE = path.resolve(__dirname, '..');
@@ -22,6 +23,10 @@ const PAGES = {
   '/relatorios': path.join(BASE, 'poc-ui', 'relatorios.html'),
   '/relatorios.js': path.join(BASE, 'poc-ui', 'relatorios.js'),
   '/relatorios.css': path.join(BASE, 'poc-ui', 'relatorios.css'),
+  '/escolha': path.join(BASE, 'poc-ui', 'escolha.html'),
+  '/escolha.css': path.join(BASE, 'poc-ui', 'escolha.css'),
+  '/escolha.js': path.join(BASE, 'poc-ui', 'escolha.js'),
+  '/continuar': path.join(BASE, 'poc-ui', 'continuar.html'),
 };
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -47,9 +52,51 @@ const CSP = [
 
 function criarServidorTelas() {
   const CFG = require(path.join(BASE, 'lib', 'config.js'));
+  const ESCOLHA_FILE = path.join(os.tmpdir(), 'cna-escolha-flag.json');
   const ler = arquivo => { try { return fs.readFileSync(arquivo, 'utf8'); } catch { return ''; } };
+  const escrever = (arquivo, conteudo) => { try { fs.writeFileSync(arquivo, JSON.stringify(conteudo, null, 2), 'utf8'); } catch {} };
   return http.createServer((req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
+    // GET: devuelve estatísticas dos flags e items sinalizados para a tela de escolha
+    if (req.method === 'GET' && url.pathname === '/api/escolha-flags') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
+      let dados = {};
+      try {
+        const report = JSON.parse(ler(CFG.REPORT_FILE) || '{}');
+        const answers = JSON.parse(ler(CFG.ANSWERS_FILE) || '{}');
+        const nomes = new Map();
+        for (const c of answers.classes || []) for (const a of c.students || []) nomes.set(String(a.studentId), { nome: a.name, turma: c.name });
+        const dono = ref => { const m = String(ref || '').match(/\bS(\d+)\b/); return m ? (nomes.get(m[1]) || { nome: '(?)', turma: '' }) : { nome: '(?)', turma: '' }; };
+        const results = report.results || [];
+        const flagged = results.filter(r => r.flag && r.flag !== 'NENHUM');
+        const flags = flagged.map(r => ({ ...dono(r.ref), ref: r.ref, flag: r.flag, score: r.score, status: r.status }));
+        dados = { flags, totalFlags: flags.length, totalRevisao: results.filter(r => r.status === 'REVISAO').length, totalProntas: results.filter(r => r.status === 'PRONTA').length };
+      } catch { dados = { flags: [], totalFlags: 0, totalRevisao: 0, totalProntas: 0 }; }
+      res.end(JSON.stringify(dados));
+      return;
+    }
+    // POST: salva a escolha do professor (auto ou revisao)
+    if (req.method === 'POST' && url.pathname === '/api/escolha-flags') {
+      let body = '';
+      req.on('data', c => body += c);
+      req.on('end', () => {
+        try {
+          const { policy } = JSON.parse(body);
+          fs.mkdirSync(path.dirname(ESCOLHA_FILE), { recursive: true });
+          fs.writeFileSync(ESCOLHA_FILE, JSON.stringify({ policy: policy === 'auto' ? 'auto' : 'revisao', ts: new Date().toISOString() }, null, 2), 'utf8');
+        } catch {}
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
+        res.end('{}');
+      });
+      return;
+    }
+    // GET /api/escolha-pronta: sinaliza que a escolha foi feita — executor usa para desbloquear
+    if (req.method === 'GET' && url.pathname === '/api/escolha-pronta') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
+      const existe = fs.existsSync(ESCOLHA_FILE);
+      res.end(JSON.stringify({ pronta: existe }));
+      return;
+    }
     // Relatório consolidado da execução — somente leitura, dados locais.
     if (req.method === 'GET' && url.pathname === '/api/relatorio') {
       const json = (v, status = 200) => {
