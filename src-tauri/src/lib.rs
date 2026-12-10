@@ -254,7 +254,11 @@ fn node_executable(base: &Path) -> Result<PathBuf, String> {
     }
 }
 
-fn spawn_sidecar(base: &Path, cdp_port: u16, data_dir: &Path) -> Result<(Child, std::process::ChildStdin), String> {
+fn spawn_sidecar(
+    base: &Path,
+    cdp_port: u16,
+    data_dir: &Path,
+) -> Result<(Child, std::process::ChildStdin), String> {
     let script = base.join("src-node").join("orquestrador.js");
     if !script.exists() {
         return Err(format!("sidecar.js não encontrado em {}", script.display()));
@@ -527,7 +531,9 @@ fn iniciar_sidecar(
     let cdp_port = wait_cdp_port(&state.profile_dir, Duration::from_secs(30))?;
     // Dados gerados ficam no diretório de dados do app, fora da pasta de
     // instalação: desinstalar nunca apaga coleta/retornos em andamento.
-    let dados = app.path().app_data_dir()
+    let dados = app
+        .path()
+        .app_data_dir()
         .map(|p| p.join("dados"))
         .unwrap_or_else(|_| base.join("dados"));
     fs::create_dir_all(&dados).map_err(|e| format!("dados: {}", e))?;
