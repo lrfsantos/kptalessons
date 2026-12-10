@@ -2,9 +2,9 @@
 
 Experiência real documentada em `docs/PROBLEMAS_USO_REAL_2026-12-04.md`. Priorizado pelo custo operacional observado.
 
-## P0 — amanhã (09/12/2026): escolha do professor sobre flags
+## P0 — amanhã (09/12/2026): escolha do professor sobre flags ✅ (implementado em af1b226)
 15. **Pergunta antes de aplicar:** após o painel receber os retornos e antes de preencher o portal, mostrar uma tela perguntando se atividades com Flag (IA, INJEÇÃO e GIBBERISH) devem ser **aplicadas automaticamente** como INCORRETO/0 ou **enviadas para revisão manual**.
-    - Padrão recomendado: revisão manual para IA/INJEÇÃO (acusação de burla), GIBBERISH mantém aplicação automática salvo escolha contrária.
+    - Padrão (sem escolha): auto-aplicação (compatível com v0.1.4); professor pode escolher "Revisão manual" para IA/INJEÇÃO/GIBBERISH nesta tela.
     - A escolha vale para a execução atual; nada de config persistente (regra do produto).
     - Depois da aplicação, segue normalmente para a **tela de relatórios** (já aprovada) e conclusão.
     - Motivação: professor encontrou aluno usando IA; quer decidir caso a caso se a nota é lançada automaticamente ou revisada por ele.
